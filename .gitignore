@@ -1,0 +1,17 @@
+# 依赖与环境
+.venv/
+__pycache__/
+*.pyc
+
+# 编辑器
+.idea/
+.vscode/
+
+# 微信开发者工具私有配置
+project.private.config.json
+
+# 系统与日志
+.DS_Store
+Thumbs.db
+*.log
+node_modules/

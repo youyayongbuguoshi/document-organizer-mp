@@ -1,0 +1,71 @@
+<view class="container">
+  <view class="card">
+    <view class="title">法律工具箱</view>
+    <view class="subtitle">选择工具后填写信息，结果仅供参考，具体以实际规定和合同为准。</view>
+    <view class="tool-grid">
+      <view class="tool-item {{active === item.key ? 'active' : ''}}" wx:for="{{tools}}" wx:key="key" data-key="{{item.key}}" bindtap="select">
+        <view class="tool-name">{{item.name}}</view>
+        <view class="tool-desc">{{item.desc}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="title">填写参数</view>
+
+    <block wx:if="{{active === 'fee'}}">
+      <input class="input" data-field="amount" placeholder="标的金额，如 50000" bindinput="onField" />
+    </block>
+
+    <block wx:elif="{{active === 'economic'}}">
+      <input class="input" data-field="monthly" placeholder="月平均工资，如 8000" bindinput="onField" />
+      <input class="input" data-field="years" placeholder="工作年限，如 3.5" bindinput="onField" />
+      <picker mode="selector" range="{{modes}}" value="{{modeIndex}}" bindchange="onMode">
+        <view class="picker">计算方式：{{modes[modeIndex]}}</view>
+      </picker>
+    </block>
+
+    <block wx:elif="{{active === 'overtime'}}">
+      <input class="input" data-field="monthly" placeholder="月薪，如 8000" bindinput="onField" />
+      <input class="input" data-field="hours" placeholder="加班小时数，如 10" bindinput="onField" />
+      <picker mode="selector" range="{{overtimeKinds}}" value="{{overtimeIndex}}" bindchange="onOvertimeKind">
+        <view class="picker">加班类型：{{overtimeKinds[overtimeIndex]}}</view>
+      </picker>
+    </block>
+
+    <block wx:elif="{{active === 'interest'}}">
+      <input class="input" data-field="principal" placeholder="本金，如 10000" bindinput="onField" />
+      <input class="input" data-field="rate" placeholder="年利率，如 6" bindinput="onField" />
+      <input class="input" data-field="days" placeholder="天数，如 180" bindinput="onField" />
+    </block>
+
+    <block wx:elif="{{active === 'traffic'}}">
+      <input class="input" data-field="medical" placeholder="医疗费" bindinput="onField" />
+      <input class="input" data-field="lost" placeholder="误工费" bindinput="onField" />
+      <input class="input" data-field="nursing" placeholder="护理费" bindinput="onField" />
+      <input class="input" data-field="transport" placeholder="交通费" bindinput="onField" />
+      <input class="input" data-field="repair" placeholder="车辆维修费" bindinput="onField" />
+      <input class="input" data-field="other" placeholder="其他损失" bindinput="onField" />
+    </block>
+
+    <block wx:elif="{{active === 'support'}}">
+      <input class="input" data-field="income" placeholder="月收入，如 10000" bindinput="onField" />
+      <input class="input" data-field="children" placeholder="子女人数，如 1" bindinput="onField" />
+    </block>
+
+    <block wx:else>
+      <input class="input" data-field="date" placeholder="起始日期，如 2026年1月1日" bindinput="onField" />
+      <input class="input" data-field="days" placeholder="天数，如 15" bindinput="onField" />
+    </block>
+
+    <button class="btn-primary" bindtap="calculate">开始计算</button>
+  </view>
+
+  <view class="card result" wx:if="{{result}}">
+    <view class="title">计算结果</view>
+    <view class="result-text">{{result}}</view>
+    <button class="btn-ghost" bindtap="copy">复制结果</button>
+  </view>
+
+  <view class="notice">计算结果基于通用规则和简单公式，不考虑地区差异、封顶规则、合同约定和特殊情形，请勿直接作为最终依据。</view>
+</view>

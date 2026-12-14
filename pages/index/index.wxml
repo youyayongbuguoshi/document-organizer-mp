@@ -1,0 +1,48 @@
+<view class="container">
+  <view class="hero">
+    <view class="hero-title">AI法律维权助手</view>
+    <view class="hero-desc">说清楚发生了什么，智能体帮你梳理事实、整理证据、生成维权文书草稿。</view>
+    <view class="hero-meta">已保存案件 {{cases}} 件</view>
+  </view>
+
+  <view class="card">
+    <view class="title">快捷入口</view>
+    <view class="entry-grid">
+      <view class="entry" bindtap="goDiagnose">
+        <view class="entry-name">智能诊断</view>
+        <view class="entry-desc">一句话判断纠纷类型</view>
+      </view>
+      <view class="entry" bindtap="goTools">
+        <view class="entry-name">法律工具箱</view>
+        <view class="entry-desc">诉讼费、赔偿、时效</view>
+      </view>
+      <view class="entry" bindtap="goKnowledge">
+        <view class="entry-name">知识库</view>
+        <view class="entry-desc">流程、问答、法条、案例</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="title">选择纠纷类型</view>
+    <view class="subtitle">选择后，智能体会按对应场景逐步提问。</view>
+    <view class="grid">
+      <view
+        class="grid-item"
+        wx:for="{{disputes}}"
+        wx:key="key"
+        data-type="{{item.key}}"
+        bindtap="start"
+      >
+        <view class="grid-name">{{item.name}}</view>
+        <view class="grid-desc">{{item.desc}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="notice">
+    重要提示：本工具提供信息与文书辅助，不是律师服务，不承诺胜诉或任何结果。涉及重大权益、诉讼时效或复杂案件，请及时咨询执业律师。
+  </view>
+
+  <button class="btn-ghost cases-btn" bindtap="goCases">查看我保存的案件</button>
+</view>

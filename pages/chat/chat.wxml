@@ -1,0 +1,69 @@
+<view class="container chat-page">
+  <block wx:if="{{session}}">
+    <view class="card status-card">
+      <view class="status-top">
+        <view class="title">{{session.title}} · 资料收集</view>
+        <view class="muted">{{session.done ? '已完成' : '进行中'}}</view>
+      </view>
+      <view class="progress-bar"><view class="progress-inner" style="width: {{progress}}%"></view></view>
+      <view class="muted">完成度 {{progress}}%　{{aiSource}}</view>
+    </view>
+
+    <view class="card risk-card" wx:if="{{riskTips.length > 0 || evidenceScore}}">
+      <view class="title">实时风险提示</view>
+      <view class="risk-score" wx:if="{{evidenceScore}}">证据完整度：{{evidenceScore.percent}}%（{{evidenceScore.level}}）</view>
+      <view class="risk-item" wx:for="{{riskTips}}" wx:key="*this">· {{item}}</view>
+    </view>
+
+    <scroll-view class="msg-list" scroll-y scroll-into-view="{{scrollToView}}">
+      <view
+        wx:for="{{session.messages}}"
+        wx:key="index"
+        id="msg-{{index}}"
+        class="msg-row {{item.role}}"
+      >
+        <view class="msg-source muted" wx:if="{{item.source}}">{{item.source}}</view>
+        <view class="bubble">{{item.text}}</view>
+      </view>
+    </scroll-view>
+
+    <view class="quick-row" wx:if="{{!session.done}}">
+      <view
+        class="tag"
+        wx:for="{{quickReplies}}"
+        wx:key="*this"
+        data-text="{{item}}"
+        bindtap="quickFill"
+      >{{item}}</view>
+    </view>
+
+    <view class="input-row" wx:if="{{!session.done}}">
+      <input
+        class="input"
+        value="{{input}}"
+        placeholder="输入你的回答"
+        confirm-type="send"
+        disabled="{{aiLoading}}"
+        bindinput="onInput"
+        bindconfirm="send"
+      />
+      <view class="send-btn" bindtap="send">{{aiLoading ? '处理中' : '发送'}}</view>
+    </view>
+
+    <view class="action-row">
+      <button class="btn-primary" wx:if="{{session.done}}" bindtap="goMaterials">查看证据清单与文书</button>
+      <button class="btn-ghost" wx:if="{{session.done}}" bindtap="aiAdvice">AI风险与路径建议</button>
+      <button class="btn-ghost" wx:if="{{session.done}}" bindtap="goDocuments">更多文书模板</button>
+      <button class="btn-ghost" wx:if="{{session.done}}" bindtap="goProgress">案件进度与提醒</button>
+      <view class="btn-ghost" bindtap="reset">重新开始</view>
+    </view>
+  </block>
+
+  <block wx:else>
+    <view class="card empty">
+      <view class="title">还没有开始</view>
+      <view class="subtitle">请先到首页选择纠纷类型，智能体才能为你整理材料。</view>
+      <button class="btn-primary" bindtap="goHome">去首页选择</button>
+    </view>
+  </block>
+</view>

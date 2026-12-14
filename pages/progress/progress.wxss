@@ -1,0 +1,67 @@
+.stages {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.stage {
+  padding: 14rpx 20rpx;
+  background: #f0f3f7;
+  border-radius: 999rpx;
+  font-size: 24rpx;
+  color: #6b7688;
+  margin: 0 12rpx 12rpx 0;
+}
+
+.stage.active {
+  background: #1f4e79;
+  color: #ffffff;
+}
+
+.todo, .remind {
+  font-size: 27rpx;
+  line-height: 1.9;
+  color: #3d4757;
+}
+
+.remind {
+  color: #8a6d3b;
+}
+
+.input {
+  background: #f7f9fc;
+  padding: 18rpx 20rpx;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  margin-bottom: 16rpx;
+}
+
+.event {
+  border-left: 4rpx solid #1f4e79;
+  padding-left: 20rpx;
+  margin-bottom: 24rpx;
+}
+
+.event-date {
+  font-size: 24rpx;
+  color: #98a2b3;
+}
+
+.event-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  margin: 6rpx 0;
+}
+
+.event-note {
+  font-size: 25rpx;
+  color: #6b7688;
+}
+
+.empty {
+  margin-top: 60rpx;
+  text-align: center;
+}
+
+.empty .btn-primary {
+  margin-top: 24rpx;
+}

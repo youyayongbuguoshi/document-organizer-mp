@@ -1,0 +1,69 @@
+.new-btn {
+  margin-top: 20rpx;
+}
+
+.entry-grid {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.entry {
+  width: calc(33.33% - 12rpx);
+  margin: 6rpx;
+  padding: 20rpx 8rpx;
+  background: #f0f5fa;
+  border-radius: 12rpx;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.entry-name {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #1f4e79;
+}
+
+.entry-desc {
+  font-size: 20rpx;
+  color: #8a94a6;
+  margin-top: 6rpx;
+}
+
+.case-item {
+  padding: 24rpx;
+}
+
+.case-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.case-title {
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.case-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16rpx;
+}
+
+.link {
+  font-size: 26rpx;
+  color: #1f4e79;
+  margin-left: 32rpx;
+}
+
+.link.danger {
+  color: #d9534f;
+}
+
+.empty-cases {
+  text-align: center;
+}
+
+.disclaimer-btn {
+  margin-top: 20rpx;
+}

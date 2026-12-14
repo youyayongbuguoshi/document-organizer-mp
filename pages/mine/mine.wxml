@@ -1,0 +1,41 @@
+<view class="container">
+  <view class="card">
+    <view class="title">我的案件</view>
+    <view class="subtitle">案件数据仅保存在当前设备，卸载小程序或清除缓存后将丢失。</view>
+    <button class="btn-primary new-btn" bindtap="newCase">新建维权案件</button>
+  </view>
+
+  <view class="card">
+    <view class="title">更多功能</view>
+    <view class="entry-grid">
+      <view class="entry" bindtap="goTools"><view class="entry-name">工具箱</view><view class="entry-desc">计算与期限</view></view>
+      <view class="entry" bindtap="goKnowledge"><view class="entry-name">知识库</view><view class="entry-desc">流程与法条</view></view>
+      <view class="entry" bindtap="goProgress"><view class="entry-name">案件进度</view><view class="entry-desc">时间线提醒</view></view>
+      <view class="entry" bindtap="goAgreement"><view class="entry-name">协议说明</view><view class="entry-desc">隐私与免责</view></view>
+      <view class="entry" bindtap="goFeedback"><view class="entry-name">意见反馈</view><view class="entry-desc">告诉我们需求</view></view>
+      <view class="entry" bindtap="exportAll"><view class="entry-name">导出数据</view><view class="entry-desc">复制本地数据</view></view>
+    </view>
+  </view>
+
+  <view class="card case-item" wx:for="{{cases}}" wx:key="id">
+    <view class="case-head">
+      <view class="case-title">{{item.title}}</view>
+      <view class="muted">{{item.date}}</view>
+    </view>
+    <view class="case-actions">
+      <view class="link" data-id="{{item.id}}" bindtap="viewCase">查看文书</view>
+      <view class="link danger" data-id="{{item.id}}" bindtap="removeCase">删除</view>
+    </view>
+  </view>
+
+  <view class="card empty-cases" wx:if="{{cases.length === 0}}">
+    <view class="subtitle">还没有保存的案件。</view>
+  </view>
+
+  <view class="card">
+    <view class="title">免责声明</view>
+    <view class="subtitle">本工具提供信息整理与文书草稿，不构成法律意见，不保证胜诉或任何特定结果。请自行核对事实与证据，并在必要时咨询执业律师。</view>
+    <view class="btn-ghost disclaimer-btn" bindtap="showDisclaimer">查看完整说明</view>
+    <view class="btn-ghost disclaimer-btn" bindtap="clearAll">清除本地数据</view>
+  </view>
+</view>

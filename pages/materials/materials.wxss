@@ -1,0 +1,137 @@
+.segment {
+  display: flex;
+  background: #ffffff;
+  border-radius: 12rpx;
+  padding: 8rpx;
+  margin-bottom: 24rpx;
+}
+
+.segment-item {
+  flex: 1;
+  text-align: center;
+  padding: 16rpx 0;
+  font-size: 28rpx;
+  color: #6b7688;
+  border-radius: 8rpx;
+}
+
+.segment-item.active {
+  background: #1f4e79;
+  color: #ffffff;
+}
+
+.check-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx;
+}
+
+.check-left {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+.checkbox {
+  width: 40rpx;
+  height: 40rpx;
+  border: 2rpx solid #c7d0dc;
+  border-radius: 8rpx;
+  margin-right: 20rpx;
+  text-align: center;
+  line-height: 38rpx;
+  color: #ffffff;
+  font-size: 26rpx;
+}
+
+.checkbox.checked {
+  background: #1f4e79;
+  border-color: #1f4e79;
+}
+
+.check-name {
+  font-size: 28rpx;
+  line-height: 1.5;
+}
+
+.check-name.done {
+  color: #98a2b3;
+  text-decoration: line-through;
+}
+
+.upload {
+  font-size: 24rpx;
+  color: #1f4e79;
+  border: 1rpx solid #1f4e79;
+  border-radius: 8rpx;
+  padding: 10rpx 16rpx;
+  margin-left: 16rpx;
+}
+
+.doc {
+  font-size: 28rpx;
+  line-height: 1.8;
+  color: #2b3648;
+  white-space: pre-wrap;
+}
+
+.doc-btn {
+  margin-top: 24rpx;
+}
+
+.doc-btn + .doc-btn {
+  margin-top: 16rpx;
+}
+
+.score-card {
+  padding: 24rpx;
+}
+
+.score-num {
+  font-size: 48rpx;
+  font-weight: 700;
+  color: #1f4e79;
+  margin: 8rpx 0;
+}
+
+.progress-bar {
+  height: 12rpx;
+  background: #e9eef4;
+  border-radius: 999rpx;
+  overflow: hidden;
+  margin-bottom: 12rpx;
+}
+
+.progress-inner {
+  height: 100%;
+  background: #2f7bb5;
+}
+
+.risk {
+  font-size: 25rpx;
+  color: #8a6d3b;
+  line-height: 1.7;
+  margin-top: 8rpx;
+}
+
+.input {
+  background: #f7f9fc;
+  padding: 18rpx 20rpx;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  margin-bottom: 16rpx;
+}
+
+.list-btn, .bottom-btn {
+  margin-top: 16rpx;
+}
+
+.empty {
+  margin-top: 60rpx;
+  text-align: center;
+}
+
+.empty .btn-primary {
+  margin-top: 24rpx;
+}

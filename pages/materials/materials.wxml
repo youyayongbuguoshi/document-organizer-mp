@@ -1,0 +1,59 @@
+<view class="container">
+  <block wx:if="{{session}}">
+    <view class="card">
+      <view class="title">{{session.title}} · 材料与文书</view>
+      <view class="subtitle" wx:if="{{!session.done}}">请先在智能助手中完成问答，系统将自动生成清单和草稿。</view>
+      <view class="subtitle" wx:else>已整理 {{checklist.length}} 项证据，勾选 {{doneCount}} 项。点击证据可添加图片备注。</view>
+      <button class="btn-ghost" wx:if="{{!session.done}}" bindtap="goChat">去完成问答</button>
+    </view>
+
+    <view class="card score-card" wx:if="{{score}}">
+      <view class="title">证据完整度</view>
+      <view class="score-num">{{score.percent}}%</view>
+      <view class="progress-bar"><view class="progress-inner" style="width: {{score.percent}}%"></view></view>
+      <view class="subtitle">当前评估：{{score.level}}　已勾选 {{score.done}}/{{score.total}} 项</view>
+      <view class="risk" wx:for="{{riskTips}}" wx:key="*this">· {{item}}</view>
+    </view>
+
+    <view class="segment">
+      <view class="segment-item {{tab === 'checklist' ? 'active' : ''}}" data-tab="checklist" bindtap="switchTab">证据清单</view>
+      <view class="segment-item {{tab === 'document' ? 'active' : ''}}" data-tab="document" bindtap="switchTab">文书草稿</view>
+    </view>
+
+    <view wx:if="{{tab === 'checklist'}}">
+      <view class="card">
+        <input class="input" value="{{newEvidence}}" placeholder="补充自定义证据名称" bindinput="onNewEvidence" />
+        <button class="btn-ghost" bindtap="addEvidence">添加证据</button>
+        <button class="btn-ghost list-btn" bindtap="exportDirectory">导出证据目录</button>
+      </view>
+      <view class="card check-item" wx:for="{{checklist}}" wx:key="name">
+        <view class="check-left" data-index="{{index}}" bindtap="toggleCheck">
+          <view class="checkbox {{item.checked ? 'checked' : ''}}">{{item.checked ? '✓' : ''}}</view>
+          <view class="check-name {{item.checked ? 'done' : ''}}">{{item.name}}</view>
+        </view>
+        <view class="upload" data-index="{{index}}" bindtap="upload">{{item.file ? '已添加图片' : '添加图片'}}</view>
+      </view>
+    </view>
+
+    <view wx:else>
+      <view class="card">
+        <view class="doc" wx:if="{{document}}">{{document}}</view>
+        <view class="subtitle" wx:else>完成问答后可生成文书草稿。</view>
+        <button class="btn-ghost doc-btn" wx:if="{{document}}" bindtap="copyDocument">复制全文</button>
+        <button class="btn-primary doc-btn" wx:if="{{session.done}}" bindtap="saveCase">保存案件</button>
+      </view>
+      <view class="notice">文书仅为草稿模板，不构成法律意见，不保证被受理或获得支持。提交前请核对事实并咨询专业人士。</view>
+    </view>
+
+    <button class="btn-ghost bottom-btn" bindtap="goDocuments">更多文书模板</button>
+    <button class="btn-ghost bottom-btn" bindtap="goProgress">案件进度与提醒</button>
+  </block>
+
+  <block wx:else>
+    <view class="card empty">
+      <view class="title">暂无材料</view>
+      <view class="subtitle">请先在首页选择纠纷类型并完成智能体问答。</view>
+      <button class="btn-primary" bindtap="goChat">前往智能助手</button>
+    </view>
+  </block>
+</view>

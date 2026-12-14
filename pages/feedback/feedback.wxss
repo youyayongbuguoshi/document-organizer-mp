@@ -1,0 +1,21 @@
+.textarea {
+  width: 100%;
+  min-height: 180rpx;
+  background: #f7f9fc;
+  border-radius: 12rpx;
+  padding: 20rpx;
+  font-size: 28rpx;
+  box-sizing: border-box;
+  margin-bottom: 20rpx;
+}
+
+.item {
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #eef1f5;
+}
+
+.text {
+  font-size: 27rpx;
+  line-height: 1.6;
+  margin-top: 8rpx;
+}

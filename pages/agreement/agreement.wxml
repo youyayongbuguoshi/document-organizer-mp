@@ -1,0 +1,13 @@
+<view class="container">
+  <view class="segment">
+    <view class="segment-item {{tab === 'agreement' ? 'active' : ''}}" data-tab="agreement" bindtap="switchTab">用户协议</view>
+    <view class="segment-item {{tab === 'privacy' ? 'active' : ''}}" data-tab="privacy" bindtap="switchTab">隐私政策</view>
+    <view class="segment-item {{tab === 'disclaimer' ? 'active' : ''}}" data-tab="disclaimer" bindtap="switchTab">免责声明</view>
+  </view>
+
+  <view class="card">
+    <view class="content" wx:if="{{tab === 'agreement'}}">{{agreement}}</view>
+    <view class="content" wx:elif="{{tab === 'privacy'}}">{{privacy}}</view>
+    <view class="content" wx:else>{{disclaimer}}</view>
+  </view>
+</view>

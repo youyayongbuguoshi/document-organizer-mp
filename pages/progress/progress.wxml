@@ -1,0 +1,49 @@
+<view class="container">
+  <block wx:if="{{session}}">
+    <view class="card">
+      <view class="title">{{session.title}} · 案件进度</view>
+      <view class="subtitle">点击阶段切换当前进度，系统会自动更新待办和提醒。</view>
+      <view class="stages">
+        <view class="stage {{current === index ? 'active' : ''}}" wx:for="{{stages}}" wx:key="*this" data-index="{{index}}" bindtap="setStage">{{item}}</view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="title">当前阶段待办</view>
+      <view class="todo" wx:for="{{todos}}" wx:key="*this">{{index + 1}}. {{item}}</view>
+    </view>
+
+    <view class="card" wx:if="{{reminders.length > 0}}">
+      <view class="title">风险提醒</view>
+      <view class="remind" wx:for="{{reminders}}" wx:key="*this">{{item}}</view>
+    </view>
+
+    <view class="card">
+      <view class="title">添加进度节点</view>
+      <input class="input" data-field="title" placeholder="节点标题，如 已提交投诉" value="{{title}}" bindinput="onField" />
+      <input class="input" data-field="date" placeholder="日期，如 2026年12月12日" value="{{date}}" bindinput="onField" />
+      <input class="input" data-field="note" placeholder="备注（选填）" value="{{note}}" bindinput="onField" />
+      <button class="btn-primary" bindtap="addEvent">添加节点</button>
+    </view>
+
+    <view class="card">
+      <view class="title">时间线</view>
+      <view class="event" wx:for="{{events}}" wx:key="id">
+        <view class="event-date">{{item.date}}</view>
+        <view class="event-title">{{item.title}}</view>
+        <view class="event-note" wx:if="{{item.note}}">{{item.note}}</view>
+      </view>
+      <view class="subtitle" wx:if="{{events.length === 0}}">还没有记录，先添加一个节点吧。</view>
+    </view>
+
+    <button class="btn-ghost" bindtap="goMaterials">返回材料文书</button>
+  </block>
+
+  <block wx:else>
+    <view class="card empty">
+      <view class="title">暂无案件</view>
+      <view class="subtitle">请先完成智能体问答，再记录案件进度。</view>
+      <button class="btn-primary" bindtap="goMaterials">前往材料文书</button>
+    </view>
+  </block>
+</view>

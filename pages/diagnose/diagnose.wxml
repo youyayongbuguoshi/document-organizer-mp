@@ -1,0 +1,49 @@
+<view class="container">
+  <view class="card">
+    <view class="title">一句话智能诊断</view>
+    <view class="subtitle">用一句话描述发生了什么，系统会推荐可能的纠纷类型和维权路径。</view>
+    <textarea class="textarea" value="{{input}}" placeholder="例如：公司拖欠我三个月工资，还说要辞退我" bindinput="onInput" />
+    <button class="btn-primary" bindtap="run">开始诊断</button>
+  </view>
+
+  <view class="card" wx:if="{{result}}">
+    <view class="title">诊断结果</view>
+    <view class="result-name">{{result.name}}</view>
+    <view class="subtitle" wx:if="{{result.key}}">匹配度约 {{result.confidence}}%　关键词：{{result.matched}}</view>
+    <view class="subtitle" wx:else>未识别到明确纠纷类型，建议用下方快速自测或咨询专业人士。</view>
+    <view class="divider"></view>
+    <view class="subtitle">可能路径：{{quickType}}</view>
+    <button class="btn-primary" wx:if="{{result.key}}" bindtap="startChat">按该类型开始整理材料</button>
+    <button class="btn-ghost" bindtap="goKnowledge">查看相关流程</button>
+  </view>
+
+  <view class="card">
+    <view class="title">快速自测</view>
+    <picker mode="selector" range="{{types}}" range-key="name" value="{{typeIndex}}" bindchange="onTypeChange">
+      <view class="picker">纠纷类型：{{types[typeIndex].name}}</view>
+    </picker>
+    <input class="input" placeholder="争议金额，如 5000" value="{{amount}}" bindinput="onAmount" />
+    <view class="switch-row">
+      <view class="subtitle">是否已有关键证据</view>
+      <switch checked="{{hasEvidence}}" bindchange="toggleEvidence" />
+    </view>
+    <button class="btn-ghost" bindtap="quickRun">生成路径建议</button>
+  </view>
+
+  <view class="card" wx:if="{{route}}">
+    <view class="title">建议路径</view>
+    <view class="route">{{route.route}}</view>
+    <view class="step" wx:for="{{route.steps}}" wx:key="*this">{{index + 1}}. {{item}}</view>
+    <view class="notice">{{route.reason}}</view>
+  </view>
+
+  <view class="card" wx:if="{{limitation}}">
+    <view class="title">时效初判</view>
+    <view class="subtitle">{{limitation.label}}</view>
+    <view class="status">{{limitation.status}}</view>
+    <view class="subtitle">预计截止：{{limitation.deadline}}</view>
+    <view class="subtitle">{{limitation.note}}</view>
+  </view>
+
+  <view class="notice">诊断和时效提示仅基于你填写的信息作初步判断，不构成法律意见，不承诺任何结果。</view>
+</view>

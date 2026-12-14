@@ -1,0 +1,37 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/chat/chat",
+    "pages/tools/tools",
+    "pages/materials/materials",
+    "pages/mine/mine",
+    "pages/diagnose/diagnose",
+    "pages/knowledge/knowledge",
+    "pages/documents/documents",
+    "pages/progress/progress",
+    "pages/agreement/agreement",
+    "pages/feedback/feedback"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#1f4e79",
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "AI法律维权助手",
+    "backgroundColor": "#f5f7fa",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "color": "#8a94a6",
+    "selectedColor": "#1f4e79",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      { "pagePath": "pages/index/index", "text": "首页" },
+      { "pagePath": "pages/chat/chat", "text": "智能助手" },
+      { "pagePath": "pages/tools/tools", "text": "工具箱" },
+      { "pagePath": "pages/materials/materials", "text": "材料文书" },
+      { "pagePath": "pages/mine/mine", "text": "我的" }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

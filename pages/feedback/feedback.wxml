@@ -1,0 +1,20 @@
+<view class="container">
+  <view class="card">
+    <view class="title">意见反馈</view>
+    <view class="subtitle">告诉我们你希望增加的功能或遇到的问题。当前版本反馈仅保存在本机。</view>
+    <textarea class="textarea" value="{{content}}" placeholder="请输入反馈内容" bindinput="onInput" />
+    <button class="btn-primary" bindtap="submit">提交反馈</button>
+  </view>
+
+  <view class="card">
+    <view class="title">反馈记录</view>
+    <view class="item" wx:for="{{list}}" wx:key="id">
+      <view class="muted">{{item.date}}</view>
+      <view class="text">{{item.content}}</view>
+    </view>
+    <view class="subtitle" wx:if="{{list.length === 0}}">暂无反馈记录。</view>
+    <button class="btn-ghost" wx:if="{{list.length > 0}}" bindtap="clear">清空记录</button>
+  </view>
+
+  <button class="btn-ghost" bindtap="goHome">返回首页</button>
+</view>

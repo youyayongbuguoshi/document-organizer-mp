@@ -1,0 +1,39 @@
+<view class="container">
+  <block wx:if="{{session}}">
+    <view class="card">
+      <view class="title">文书中心</view>
+      <view class="subtitle">当前案件：{{session.title}}。选择模板后自动生成草稿，可在保存前复制修改。</view>
+    </view>
+
+    <view class="card">
+      <view class="title">选择模板</view>
+      <view class="tpl" wx:for="{{templates}}" wx:key="key" data-key="{{item.key}}" bindtap="select">
+        <view class="tpl-head">
+          <view class="tpl-name {{selected === item.key ? 'active' : ''}}">{{item.name}}</view>
+          <view class="muted" wx:if="{{selected === item.key}}">已选</view>
+        </view>
+        <view class="tpl-desc">{{item.desc}}</view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="title">{{selectedName}}</view>
+      <view class="muted">{{aiSource}}</view>
+      <view class="doc">{{document}}</view>
+      <button class="btn-ghost" bindtap="generateAI">{{aiLoading ? 'AI生成中...' : 'AI生成/润色文书'}}</button>
+      <button class="btn-ghost save-btn" bindtap="copy">复制全文</button>
+      <button class="btn-primary save-btn" bindtap="saveCase">保存到我的案件</button>
+      <button class="btn-ghost save-btn" bindtap="goMaterials">返回材料文书</button>
+    </view>
+
+    <view class="notice">所有文书均为草稿模板，不构成法律意见，不保证被受理或获得支持。正式提交前请核对事实并咨询专业人士。</view>
+  </block>
+
+  <block wx:else>
+    <view class="card empty">
+      <view class="title">暂无案件</view>
+      <view class="subtitle">请先完成智能体问答，再使用文书中心。</view>
+      <button class="btn-primary" bindtap="goMaterials">前往材料文书</button>
+    </view>
+  </block>
+</view>

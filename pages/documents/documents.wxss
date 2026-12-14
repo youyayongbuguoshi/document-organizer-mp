@@ -1,0 +1,48 @@
+.tpl {
+  padding: 20rpx;
+  border-radius: 12rpx;
+  background: #f7f9fc;
+  margin-bottom: 14rpx;
+}
+
+.tpl-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.tpl-name {
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.tpl-name.active {
+  color: #1f4e79;
+}
+
+.tpl-desc {
+  font-size: 24rpx;
+  color: #8a94a6;
+  margin-top: 6rpx;
+}
+
+.doc {
+  font-size: 27rpx;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  color: #2b3648;
+  margin-bottom: 20rpx;
+}
+
+.save-btn {
+  margin-top: 16rpx;
+}
+
+.empty {
+  margin-top: 60rpx;
+  text-align: center;
+}
+
+.empty .btn-primary {
+  margin-top: 24rpx;
+}

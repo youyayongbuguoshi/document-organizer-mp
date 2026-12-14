@@ -1,0 +1,58 @@
+<view class="container">
+  <view class="card">
+    <view class="title">法律知识库</view>
+    <input class="input" value="{{keyword}}" placeholder="搜索关键词，如 诉讼时效、借条、加班" bindinput="onInput" />
+    <button class="btn-ghost" bindtap="search">搜索</button>
+  </view>
+
+  <view class="segment" wx:if="{{results.length === 0}}">
+    <view class="segment-item {{tab === 'flow' ? 'active' : ''}}" data-tab="flow" bindtap="switchTab">流程</view>
+    <view class="segment-item {{tab === 'faq' ? 'active' : ''}}" data-tab="faq" bindtap="switchTab">问答</view>
+    <view class="segment-item {{tab === 'term' ? 'active' : ''}}" data-tab="term" bindtap="switchTab">术语</view>
+    <view class="segment-item {{tab === 'law' ? 'active' : ''}}" data-tab="law" bindtap="switchTab">法条</view>
+    <view class="segment-item {{tab === 'case' ? 'active' : ''}}" data-tab="case" bindtap="switchTab">案例</view>
+  </view>
+
+  <view wx:if="{{results.length > 0}}">
+    <view class="card list-item" wx:for="{{results}}" wx:key="title" data-index="{{index}}" bindtap="showResult">
+      <view class="list-title">{{item.title}}</view>
+      <view class="list-desc">{{item.content}}</view>
+    </view>
+    <button class="btn-ghost" bindtap="search">重新搜索</button>
+  </view>
+
+  <block wx:else>
+    <view wx:if="{{tab === 'flow'}}">
+      <view class="card list-item" wx:for="{{flows}}" wx:key="title" data-index="{{index}}" bindtap="showFlow">
+        <view class="list-title">{{item.title}}</view>
+        <view class="list-desc">{{item.content}}</view>
+      </view>
+    </view>
+    <view wx:elif="{{tab === 'faq'}}">
+      <view class="card list-item" wx:for="{{faq}}" wx:key="q" data-index="{{index}}" bindtap="showFaq">
+        <view class="list-title">{{item.q}}</view>
+        <view class="list-desc">{{item.a}}</view>
+      </view>
+    </view>
+    <view wx:elif="{{tab === 'term'}}">
+      <view class="card list-item" wx:for="{{terms}}" wx:key="t" data-index="{{index}}" bindtap="showTerm">
+        <view class="list-title">{{item.t}}</view>
+        <view class="list-desc">{{item.d}}</view>
+      </view>
+    </view>
+    <view wx:elif="{{tab === 'law'}}">
+      <view class="card list-item" wx:for="{{laws}}" wx:key="title" data-index="{{index}}" bindtap="showLaw">
+        <view class="list-title">{{item.title}}</view>
+        <view class="list-desc">{{item.content}}</view>
+      </view>
+    </view>
+    <view wx:else>
+      <view class="card list-item" wx:for="{{cases}}" wx:key="title" data-index="{{index}}" bindtap="showCase">
+        <view class="list-title">{{item.title}}</view>
+        <view class="list-desc">{{item.content}}</view>
+      </view>
+    </view>
+  </block>
+
+  <view class="notice">知识库内容仅供一般参考，法律规则可能更新，具体案件请以现行法律法规和专业意见为准。</view>
+</view>
